@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trace.example.org/schemas/hazard_observation.schema.json",
+  "title": "HazardObservation",
+  "description": "A normalized, source-agnostic representation of a hazard reading at a site. All fetchers MUST produce instances of this schema regardless of upstream format (ESRI REST, WFS, raster, etc.).",
+  "type": "object",
+  "required": ["site_id", "hazard_type", "source", "fetched_at", "value"],
+  "properties": {
+    "site_id": {
+      "type": "string",
+      "description": "Foreign key to Site.id."
+    },
+    "hazard_type": {
+      "type": "string",
+      "enum": ["wildfire", "flood", "seismic", "heat", "wind"],
+      "description": "Hazard category, aligned with ReMED 'Issue' nomenclature."
+    },
+    "source": {
+      "type": "object",
+      "required": ["agency", "dataset", "url"],
+      "properties": {
+        "agency": {"type": "string"},
+        "dataset": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "version": {"type": "string"}
+      },
+      "description": "Provenance. Every observation must be traceable to its source dataset."
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "value": {
+      "type": "object",
+      "description": "Hazard reading. Schema-flexible to accommodate categorical (FHSZ class) and continuous (PGA) hazards.",
+      "properties": {
+        "categorical": {
+          "type": "string",
+          "description": "e.g. 'Very High' for FHSZ, '1990-1999' for an Áreas Ardidas time-bucket layer hit."
+        },
+        "numeric": {
+          "type": "number",
+          "description": "e.g. PGA in g, BFE in m, return-period years."
+        },
+        "unit": {
+          "type": "string",
+          "description": "SI unit string for the numeric value."
+        }
+      }
+    },
+    "bsdd_concept": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional bSDD URI for the hazard concept, when one exists. The IS contribution lives here: linking external geodata to buildingSMART vocabulary."
+    },
+    "raw": {
+      "description": "Original upstream attributes, kept for audit / debugging. Not used by evaluators."
+    }
+  }
+}

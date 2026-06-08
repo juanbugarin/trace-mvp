@@ -1,0 +1,53 @@
+{
+  "id": "lgs-frame",
+  "name": "Light-gauge steel frame with mineral wool",
+  "category": "industrialized-prefab",
+  "composition": {
+    "structure": "Cold-formed steel C-studs and tracks, factory-panelized",
+    "envelope": "Fiber-cement board exterior + steel-stud cavity + interior gypsum board",
+    "insulation": "Mineral wool batt 150 mm in cavity + 50 mm exterior continuous",
+    "roof": "LGS trusses with metal standing-seam roof"
+  },
+  "performance": {
+    "wildfire": {
+      "score": 0.85,
+      "evidence": "Non-combustible structure; fiber-cement cladding rated for WUI ignition resistance per CBC 7A. Steel can soften at high temp but well-detailed assemblies achieve R60-R90."
+    },
+    "flood": {
+      "score": 0.5,
+      "evidence": "Steel framing tolerates short-term saturation if dried; insulation and finishes typically require replacement. Better than wood but inferior to elevated concrete."
+    },
+    "seismic": {
+      "score": 0.75,
+      "evidence": "Lightweight, predictable ductility; well-engineered LGS panel buildings perform well in moderate-to-high seismic zones. Detailing of hold-downs is critical."
+    },
+    "heat": {
+      "score": 0.55,
+      "evidence": "Thermal bridging through steel studs reduces effective envelope performance unless continuous exterior insulation is added."
+    }
+  },
+  "code_compliance": {
+    "exterior_wall.ignition_resistance": true,
+    "exterior_wall.reaction_to_fire": "A2-s1,d0",
+    "roof.fire_classification": "ClassA",
+    "vents.ember_resistance": true,
+    "structure.fire_resistance_rating": "R60",
+    "foundation.flood_resistant": false,
+    "exterior_wall.thermal_transmittance_max": 0.25,
+    "structure.seismic_design_category_us": "D",
+    "structure.seismic_design_category_eu": "EC8-zone-1.5"
+  },
+  "regenerative": {
+    "biogenic_carbon_kgCO2e_per_m2": 35,
+    "dfd_score": 0.65,
+    "circular_content_pct": 30
+  },
+  "supply": {
+    "california": "established",
+    "portugal": "established"
+  },
+  "references": [
+    "AISI S400 standard for cold-formed steel seismic design",
+    "Davis et al., Sustainable Cities and Society 133 (2025) 106837"
+  ]
+}

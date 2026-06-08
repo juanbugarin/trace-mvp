@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+*.ifc
+!data/reference_module/*.ifc
+data/cache/
+.DS_Store

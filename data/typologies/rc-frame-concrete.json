@@ -1,0 +1,54 @@
+{
+  "id": "rc-frame-concrete",
+  "name": "Reinforced concrete frame with concrete/masonry wall",
+  "category": "conventional",
+  "composition": {
+    "structure": "Cast-in-place reinforced concrete frame (columns + beams + slabs)",
+    "envelope": "Concrete masonry unit (CMU) or cast concrete infill wall, rendered both faces",
+    "insulation": "Added externally (EPS/XPS or mineral wool) to meet thermal code, 60-100 mm",
+    "roof": "Reinforced concrete slab or RC + tile, ventilated"
+  },
+  "performance": {
+    "wildfire": {
+      "score": 0.92,
+      "evidence": "Concrete and CMU are non-combustible (Euroclass A1) and provide high fire-resistance ratings (R120+). No combustible cavities. Excellent WUI performance; the conventional benchmark for fire-resistant construction."
+    },
+    "flood": {
+      "score": 0.7,
+      "evidence": "Concrete tolerates inundation far better than timber or earth; structural integrity generally retained. Caveats: rebar corrosion over time, and finishes/insulation require replacement. Best in-class among the library for flood, short of fully elevated designs."
+    },
+    "seismic": {
+      "score": 0.7,
+      "evidence": "Properly detailed RC frames with shear walls perform adequately in high seismic zones (SDC D, EC8 high zones). The high mass is a liability that good detailing offsets. Unreinforced masonry would score far lower; this card assumes engineered reinforced concrete."
+    },
+    "heat": {
+      "score": 0.45,
+      "evidence": "High thermal mass aids passive comfort in Mediterranean climate, but bare concrete has poor thermal resistance and severe thermal bridging; requires added external insulation to meet modern thermal codes."
+    }
+  },
+  "code_compliance": {
+    "exterior_wall.ignition_resistance": true,
+    "exterior_wall.reaction_to_fire": "A1",
+    "roof.fire_classification": "ClassA",
+    "vents.ember_resistance": true,
+    "structure.fire_resistance_rating": "R120",
+    "structure.seismic_design_category_us": "D",
+    "structure.seismic_design_category_eu": "EC8-zone-1.5",
+    "foundation.flood_resistant": true,
+    "exterior_wall.thermal_transmittance_max": 0.4
+  },
+  "regenerative": {
+    "biogenic_carbon_kgCO2e_per_m2": 280,
+    "dfd_score": 0.15,
+    "circular_content_pct": 10
+  },
+  "supply": {
+    "california": "established",
+    "portugal": "established"
+  },
+  "references": [
+    "Status-quo baseline / control case.",
+    "ICE database (Inventory of Carbon and Energy) for concrete embodied carbon",
+    "ACI 318 / Eurocode 2 + Eurocode 8 for RC design"
+  ]
+}

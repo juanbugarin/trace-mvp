@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trace.example.org/schemas/rule.schema.json",
+  "title": "Rule",
+  "description": "A machine-readable encoding of a building code clause. Authored once per jurisdiction; evaluated against a site's HazardObservations and context. The hand-curated rule corpus is itself a research artifact.",
+  "type": "object",
+  "required": ["id", "jurisdiction", "source", "trigger", "requires"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable rule ID, e.g. 'CBC-7A-704A.2'. Convention: <code>-<chapter>-<clause>."
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["california", "portugal", "us-federal", "eu"]
+    },
+    "source": {
+      "type": "object",
+      "required": ["document", "clause"],
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "e.g. 'California Building Code 2022, Chapter 7A'."
+        },
+        "clause": {
+          "type": "string",
+          "description": "e.g. '704A.2'."
+        },
+        "url": {"type": "string", "format": "uri"},
+        "language": {"type": "string", "description": "ISO 639-1 of the source document."}
+      }
+    },
+    "trigger": {
+      "type": "string",
+      "description": "Boolean expression over site context and hazard observations. Evaluated in a restricted Python expression sandbox. Variables: site.*, hazards.<hazard_type>.value.categorical / .numeric. Example: \"hazards.wildfire.value.categorical in ['Moderate','High','Very High']\""
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["property", "constraint"],
+        "properties": {
+          "property": {
+            "type": "string",
+            "description": "Performance property on the construction system. SHOULD map to a bSDD or IFC Pset property URI."
+          },
+          "bsdd_ref": {
+            "type": "string",
+            "format": "uri",
+            "description": "buildingSMART Data Dictionary URI for this property, when one exists."
+          },
+          "constraint": {
+            "type": "string",
+            "description": "Constraint expression, e.g. '== true', '>= R60', \"in ['noncombustible','heavy_timber']\"."
+          },
+          "rationale": {
+            "type": "string",
+            "description": "One-sentence plain-language summary. Surfaced in UI tooltips."
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Free-form tags, e.g. 'WUI', 'seismic-zone-D', 'fire-resistance-rating'."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+# Portugal rule corpus — v0
+# Hand-encoded subset for the TRACE pilot. Não constitui análise de conformidade legal.
+# Cada entrada conforma com schemas/rule.schema.json.
+
+- id: SCIE-DL220-art15-residential
+  jurisdiction: portugal
+  source:
+    document: "Decreto-Lei n.º 220/2008, Regime Jurídico da Segurança Contra Incêndio em Edifícios (SCIE)"
+    clause: "Art. 15 (utilização-tipo I)"
+    url: "https://dre.pt/dre/legislacao-consolidada/decreto-lei/2008-66931974"
+    language: pt
+  trigger: "site.context.utilization == 'residential'"
+  requires:
+    - property: structure.fire_resistance_rating
+      constraint: ">= R60"
+      rationale: "Edifícios de utilização-tipo I (habitacionais) com 1.ª categoria de risco exigem resistência ao fogo mínima R60 nos elementos estruturais."
+  tags: [SCIE, fire-resistance, residential]
+
+- id: SCIE-Portaria1532-cap-iv
+  jurisdiction: portugal
+  source:
+    document: "Portaria n.º 1532/2008, Regulamento Técnico de SCIE"
+    clause: "Cap. IV, Art. 12"
+    language: pt
+  trigger: "hazards.wildfire.value.categorical is not None"
+  requires:
+    - property: exterior_wall.reaction_to_fire
+      constraint: "in ['A1', 'A2-s1,d0', 'B-s1,d0']"
+      rationale: "Reação ao fogo dos revestimentos exteriores limitada às classes mais favoráveis quando há exposição a incêndio rural."
+  tags: [SCIE, exterior, fire-reaction]
+
+- id: PMDFCI-faixa-gestao-combustivel
+  jurisdiction: portugal
+  source:
+    document: "Decreto-Lei n.º 124/2006 (alterado pela Lei n.º 76/2017), Sistema Nacional de Defesa da Floresta Contra Incêndios"
+    clause: "Art. 15, faixa de gestão de combustível"
+    language: pt
+  trigger: "hazards.wildfire.value.categorical is not None"
+  requires:
+    - property: site.fuel_management_zone_m
+      constraint: ">= 50"
+      rationale: "Edificações em espaço rural ou periurbano devem manter faixa de gestão de combustível ≥ 50 m no perímetro."
+  tags: [DFCI, faixa-gestao, site]
+
+- id: EC8-seismic-faro
+  jurisdiction: portugal
+  source:
+    document: "NP EN 1998-1 (Eurocódigo 8), Anexo Nacional"
+    clause: "NA 3.2"
+    language: pt
+  trigger: "site.subjurisdiction == 'faro'"
+  requires:
+    - property: structure.seismic_design_category_eu
+      constraint: "in ['EC8-zone-1.3', 'EC8-zone-1.4', 'EC8-zone-1.5', 'EC8-zone-1.6']"
+      rationale: "O distrito de Faro inclui zonas sísmicas 1.3 a 1.6 (maior perigosidade em Portugal continental); dimensionamento sísmico obrigatório."
+  tags: [seismic, EC8, faro]
+
+- id: EU-Floods-Directive-protection
+  jurisdiction: portugal
+  source:
+    document: "Diretiva 2007/60/CE (Floods Directive), transposta pelo DL 115/2010"
+    clause: "Art. 7"
+    language: pt
+  trigger: "hazards.flood.value.categorical in ['high', 'medium']"
+  requires:
+    - property: foundation.flood_resistant
+      constraint: "== true"
+      rationale: "Áreas com perigosidade alta ou média de inundação exigem medidas de proteção da edificação."
+  tags: [flood, EU]
+
+- id: RGEU-art58-paredes-resistentes
+  jurisdiction: portugal
+  source:
+    document: "Regulamento Geral das Edificações Urbanas (RGEU), DL 38382/1951 e alterações"
+    clause: "Art. 58"
+    language: pt
+  trigger: "site.context.utilization == 'residential'"
+  requires:
+    - property: exterior_wall.thermal_transmittance_max
+      constraint: "<= 0.5"
+      rationale: "Paredes exteriores de edifícios habitacionais devem cumprir requisitos térmicos do REH; valor de referência U ≤ 0.5 W/m²K para zona climática mediterrânica."
+  tags: [thermal, envelope, REH]

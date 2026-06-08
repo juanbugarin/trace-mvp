@@ -1,0 +1,54 @@
+{
+  "id": "rammed-earth-cork",
+  "name": "Stabilized rammed earth with cork insulation",
+  "category": "vernacular",
+  "composition": {
+    "structure": "Stabilized rammed earth load-bearing walls, ~500 mm thick, with optional internal timber ring beams",
+    "envelope": "Same as structure; exterior lime render",
+    "insulation": "Expanded cork board (ICB) 80-120 mm on interior or as exterior compound system",
+    "roof": "Timber rafters with terracotta tile, ventilated"
+  },
+  "performance": {
+    "wildfire": {
+      "score": 0.9,
+      "evidence": "Earth is non-combustible (Euroclass A1); cork is naturally fire-resistant (B-s1,d0 typical). Walls have high thermal inertia and no combustible cavities. Excellent WUI performance in unprotected exterior tests."
+    },
+    "flood": {
+      "score": 0.2,
+      "evidence": "Unstabilized rammed earth is highly vulnerable to saturation and erosion; even stabilized versions suffer with prolonged immersion. Not recommended in flood zones without significant detailing changes."
+    },
+    "seismic": {
+      "score": 0.3,
+      "evidence": "Unreinforced earth walls perform poorly in seismic events without ring beams, mesh reinforcement, or buttressing. Historical failures in Algarve 1755 earthquake. Score can be raised with seismic detailing per emerging Eurocode-aligned guidance, but baseline is poor."
+    },
+    "heat": {
+      "score": 0.85,
+      "evidence": "High thermal mass + cork insulation: excellent passive comfort in Mediterranean climate. Validated in Algarve and Alentejo case studies."
+    }
+  },
+  "code_compliance": {
+    "exterior_wall.ignition_resistance": true,
+    "exterior_wall.reaction_to_fire": "A1",
+    "roof.fire_classification": "ClassA",
+    "vents.ember_resistance": true,
+    "structure.fire_resistance_rating": "R120",
+    "foundation.flood_resistant": false,
+    "exterior_wall.thermal_transmittance_max": 0.35,
+    "structure.seismic_design_category_us": "B",
+    "structure.seismic_design_category_eu": "EC8-zone-1.3"
+  },
+  "regenerative": {
+    "biogenic_carbon_kgCO2e_per_m2": -45,
+    "dfd_score": 0.3,
+    "circular_content_pct": 95
+  },
+  "supply": {
+    "california": "limited",
+    "portugal": "established"
+  },
+  "references": [
+    "biobasedcontextapplications.pdf (project knowledge)",
+    "DAPhabitat EPDs for ICB cork",
+    "Eurocode 8 informal guidance for earthen construction in seismic zones"
+  ]
+}

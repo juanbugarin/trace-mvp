@@ -1,0 +1,85 @@
+# California rule corpus — v0
+# Hand-encoded subset for the TRACE pilot. Not legal compliance review.
+# Each entry conforms to schemas/rule.schema.json.
+
+- id: CBC-7A-704A.1
+  jurisdiction: california
+  source:
+    document: "California Building Code 2022, Chapter 7A — Materials and Construction Methods for Exterior Wildfire Exposure"
+    clause: "704A"
+    url: "https://codes.iccsafe.org/content/CABC2022P1/chapter-7a-materials-and-construction-methods-for-exterior-wildfire-exposure"
+    language: en
+  trigger: "hazards.wildfire.value.categorical in ['Moderate', 'High', 'Very High']"
+  requires:
+    - property: exterior_wall.ignition_resistance
+      constraint: "== true"
+      rationale: "Exterior walls must be of ignition-resistant materials in any designated FHSZ."
+  tags: [WUI, fire-exposure, exterior-wall]
+
+- id: CBC-7A-705A.2
+  jurisdiction: california
+  source:
+    document: "California Building Code 2022, Chapter 7A"
+    clause: "705A.2"
+    language: en
+  trigger: "hazards.wildfire.value.categorical in ['High', 'Very High']"
+  requires:
+    - property: roof.fire_classification
+      constraint: "in ['ClassA']"
+      rationale: "Roof covering must be Class A in High/Very High FHSZ."
+  tags: [WUI, roof]
+
+- id: CBC-7A-706A
+  jurisdiction: california
+  source:
+    document: "California Building Code 2022, Chapter 7A"
+    clause: "706A"
+    language: en
+  trigger: "hazards.wildfire.value.categorical in ['Moderate', 'High', 'Very High']"
+  requires:
+    - property: vents.ember_resistance
+      constraint: "== true"
+      rationale: "Vents must resist ember intrusion (typically 1/16\"–1/8\" mesh or listed ember-resistant assemblies)."
+  tags: [WUI, vents, ember]
+
+- id: ASCE7-12-seismic-D
+  jurisdiction: california
+  source:
+    document: "ASCE 7-22, Chapter 11/12"
+    clause: "11.6 / 12"
+    language: en
+  trigger: "hazards.seismic.value.categorical in ['D', 'E', 'F']"
+  requires:
+    - property: structure.seismic_design_category_us
+      constraint: "in ['D', 'E', 'F']"
+      rationale: "Sites assigned Seismic Design Category D, E, or F require structural systems and detailing qualified for high seismic demand (ASCE 7 Ch. 12)."
+  tags: [seismic, SDC-D]
+
+- id: ASCE24-flood-resistant
+  jurisdiction: california
+  source:
+    document: "ASCE 24-14, Flood Resistant Design and Construction"
+    clause: "general"
+    language: en
+  trigger: "hazards.flood.value.categorical in ['AE', 'VE', 'A', 'V']"
+  requires:
+    - property: foundation.flood_resistant
+      constraint: "== true"
+      rationale: "Sites in FEMA Special Flood Hazard Areas require flood-resistant construction per ASCE 24."
+    - property: lowest_floor.elevation_above_bfe_m
+      constraint: ">= 0.3"
+      rationale: "Lowest floor must be elevated at or above Base Flood Elevation; freeboard recommended."
+  tags: [flood, SFHA]
+
+- id: CRC-R337-defensible-space
+  jurisdiction: california
+  source:
+    document: "California Residential Code 2022, Section R337 + PRC 4291"
+    clause: "R337.1.3 / PRC 4291"
+    language: en
+  trigger: "hazards.wildfire.value.categorical in ['High', 'Very High']"
+  requires:
+    - property: site.defensible_space_zone0_m
+      constraint: ">= 1.5"
+      rationale: "Zone 0 (Ember-Resistant Zone) of 5 ft / 1.5 m around structure with non-combustible surface (AB 3074 / OSFM)."
+  tags: [WUI, defensible-space, site]

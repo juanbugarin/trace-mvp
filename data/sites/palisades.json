@@ -1,0 +1,17 @@
+{
+  "id": "palisades",
+  "name": "Pacific Palisades pilot parcel",
+  "jurisdiction": "california",
+  "subjurisdiction": "los-angeles-county",
+  "geometry": {
+    "lat": 34.0489,
+    "lon": -118.5267
+  },
+  "context": {
+    "elevation_m": 95,
+    "slope_deg": 12,
+    "utilization": "residential",
+    "occupants": 4
+  },
+  "notes": "Approximate centroid in the burn footprint of the January 2025 Palisades Fire. WUI exposure, post-fire debris-flow risk, and coastal flood proximity make this a multi-hazard test case. Coordinates approximate; refine per actual parcel selection."
+}

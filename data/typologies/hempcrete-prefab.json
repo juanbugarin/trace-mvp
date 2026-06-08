@@ -1,0 +1,54 @@
+{
+  "id": "hempcrete-prefab",
+  "name": "Prefab timber frame with hempcrete cast infill",
+  "category": "hybrid",
+  "composition": {
+    "structure": "Glulam or LVL post-and-beam frame, panelized in factory",
+    "envelope": "Hempcrete cast around the frame in factory or on-site, lime render exterior",
+    "insulation": "The hempcrete itself, 300-400 mm",
+    "roof": "Timber rafters with hempcrete or wood-fibre insulation, ventilated tile"
+  },
+  "performance": {
+    "wildfire": {
+      "score": 0.75,
+      "evidence": "Hempcrete with lime binder is highly fire-resistant (B-s1,d0 to A2 depending on binder). Charring of internal timber slowed by hempcrete encapsulation. Acceptable in WUI with appropriate detailing."
+    },
+    "flood": {
+      "score": 0.35,
+      "evidence": "Hempcrete loses thermal performance when saturated and dries slowly; structural timber inside vulnerable. Not recommended below BFE."
+    },
+    "seismic": {
+      "score": 0.7,
+      "evidence": "Timber frame provides ductility; hempcrete acts as bracing but contributes modest mass. Performance depends on connection detailing."
+    },
+    "heat": {
+      "score": 0.9,
+      "evidence": "Hygrothermal performance excellent in Mediterranean climate; significant biogenic carbon and humidity buffering."
+    }
+  },
+  "code_compliance": {
+    "exterior_wall.ignition_resistance": true,
+    "exterior_wall.reaction_to_fire": "B-s1,d0",
+    "roof.fire_classification": "ClassA",
+    "vents.ember_resistance": true,
+    "structure.fire_resistance_rating": "R60",
+    "foundation.flood_resistant": false,
+    "exterior_wall.thermal_transmittance_max": 0.18,
+    "structure.seismic_design_category_us": "D",
+    "structure.seismic_design_category_eu": "EC8-zone-1.4"
+  },
+  "regenerative": {
+    "biogenic_carbon_kgCO2e_per_m2": -110,
+    "dfd_score": 0.4,
+    "circular_content_pct": 70
+  },
+  "supply": {
+    "california": "limited",
+    "portugal": "emerging"
+  },
+  "references": [
+    "Carbon-Based Design (project knowledge)",
+    "biobasedstateoftheindustry.pdf (project knowledge)",
+    "ISOBIO project EU H2020 deliverables on hempcrete fire performance"
+  ]
+}

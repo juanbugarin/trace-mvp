@@ -1,0 +1,17 @@
+{
+  "id": "monchique",
+  "name": "Monchique pilot parcel",
+  "jurisdiction": "portugal",
+  "subjurisdiction": "faro",
+  "geometry": {
+    "lat": 37.3187,
+    "lon": -8.5547
+  },
+  "context": {
+    "elevation_m": 458,
+    "slope_deg": 15,
+    "utilization": "residential",
+    "occupants": 4
+  },
+  "notes": "Approximate centroid in Serra de Monchique, within the 2018 Monchique mega-fire footprint. Algarve interior: WUI exposure, southern Portugal seismic hazard (Faro district has the highest seismic risk in continental Portugal), Mediterranean climate parallel to coastal California. Coordinates approximate; refine per actual parcel selection."
+}

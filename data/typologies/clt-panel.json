@@ -1,0 +1,54 @@
+{
+  "id": "clt-panel",
+  "name": "Cross-Laminated Timber panel system",
+  "category": "industrialized-prefab",
+  "composition": {
+    "structure": "CLT shear walls and floor slabs, 3-5 layer, softwood (spruce/pine)",
+    "envelope": "CLT structural panel + exterior insulation + ventilated rain-screen cladding",
+    "insulation": "wood-fibre or mineral wool exterior, 200-300 mm",
+    "roof": "CLT roof panels with ventilated assembly"
+  },
+  "performance": {
+    "wildfire": {
+      "score": 0.55,
+      "evidence": "CLT achieves predictable charring rates (~0.65 mm/min); fire-resistance ratings of R60-R90 achievable with sufficient ply thickness. However, exposed CLT exterior is combustible and not generally acceptable in CA FHSZ without protective cladding (CBC 7A). Score reflects code-compliant assembly with non-combustible cladding."
+    },
+    "flood": {
+      "score": 0.25,
+      "evidence": "Saturation damage to engineered wood is severe; CLT not recommended below BFE without protective measures. Best paired with elevated/raised foundation strategies."
+    },
+    "seismic": {
+      "score": 0.85,
+      "evidence": "Low mass, high ductility with mechanical fasteners; strong performance in shake-table testing (SOFIE, NHERI). Excellent fit for CA SDC D and Algarve high-seismic zones."
+    },
+    "heat": {
+      "score": 0.7,
+      "evidence": "Good thermal mass-to-weight ratio; depends heavily on exterior insulation strategy."
+    }
+  },
+  "code_compliance": {
+    "exterior_wall.ignition_resistance": true,
+    "exterior_wall.reaction_to_fire": "B-s1,d0",
+    "roof.fire_classification": "ClassA",
+    "vents.ember_resistance": true,
+    "structure.fire_resistance_rating": "R90",
+    "foundation.flood_resistant": false,
+    "exterior_wall.thermal_transmittance_max": 0.22,
+    "structure.seismic_design_category_us": "D",
+    "structure.seismic_design_category_eu": "EC8-zone-1.5"
+  },
+  "regenerative": {
+    "biogenic_carbon_kgCO2e_per_m2": -180,
+    "dfd_score": 0.7,
+    "circular_content_pct": 15
+  },
+  "supply": {
+    "california": "emerging",
+    "portugal": "emerging"
+  },
+  "references": [
+    "Organschi et al., Buildings as a Global Carbon Sink (Nature Sustainability)",
+    "Davis et al., Sustainable Cities and Society 133 (2025) 106837",
+    "RILEM / CIB W18 design guides for CLT"
+  ]
+}

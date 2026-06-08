@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trace.example.org/schemas/typology.schema.json",
+  "title": "Typology",
+  "description": "A construction system card. Vernacular or industrialized. The matchable unit ranked against a RequirementProfile.",
+  "type": "object",
+  "required": ["id", "name", "category", "performance", "regenerative", "supply"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "category": {
+      "type": "string",
+      "enum": ["conventional", "vernacular", "industrialized-prefab", "industrialized-additive", "hybrid"],
+      "description": "High-level classification. 'conventional' = the status-quo baseline (e.g. reinforced concrete frame), included as a control case for comparison."
+    },
+    "composition": {
+      "type": "object",
+      "description": "Material composition of the principal assemblies.",
+      "properties": {
+        "structure": {"type": "string"},
+        "envelope": {"type": "string"},
+        "insulation": {"type": "string"},
+        "roof": {"type": "string"}
+      }
+    },
+    "performance": {
+      "type": "object",
+      "description": "Performance ratings against TRACE-tracked hazards. Each rating uses a 0-1 scale where 1 = best performance. Backed by an evidence note.",
+      "required": ["wildfire", "flood", "seismic"],
+      "properties": {
+        "wildfire": {"$ref": "#/$defs/rating"},
+        "flood": {"$ref": "#/$defs/rating"},
+        "seismic": {"$ref": "#/$defs/rating"},
+        "heat": {"$ref": "#/$defs/rating"},
+        "wind": {"$ref": "#/$defs/rating"}
+      }
+    },
+    "code_compliance": {
+      "type": "object",
+      "description": "Properties asserted by the typology, evaluated against Rule.requires constraints during matching.",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      }
+    },
+    "regenerative": {
+      "type": "object",
+      "description": "Regenerative-capacity attributes.",
+      "required": ["biogenic_carbon_kgCO2e_per_m2", "dfd_score"],
+      "properties": {
+        "biogenic_carbon_kgCO2e_per_m2": {
+          "type": "number",
+          "description": "Net biogenic carbon stored, negative for emissions."
+        },
+        "dfd_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Design for Disassembly score per ISO 20887 adaptation."
+        },
+        "circular_content_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "supply": {
+      "type": "object",
+      "description": "Supply chain availability in the target regions. Coarse for v0.",
+      "properties": {
+        "california": {"$ref": "#/$defs/availability"},
+        "portugal": {"$ref": "#/$defs/availability"}
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Citations supporting the ratings (DOI, report titles)."
+    }
+  },
+  "$defs": {
+    "rating": {
+      "type": "object",
+      "required": ["score", "evidence"],
+      "properties": {
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string"}
+      }
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["established", "emerging", "limited", "absent"]
+    }
+  }
+}

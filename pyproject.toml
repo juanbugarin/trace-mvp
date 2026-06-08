@@ -1,0 +1,32 @@
+[project]
+name = "trace"
+version = "0.1.0"
+description = "Territorial Requirements for Adaptive Construction Envelopes"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "pyyaml>=6.0",
+    "jsonschema>=4.20",
+    "simpleeval>=0.9.13",
+    "ifcopenshell>=0.7",
+    "streamlit>=1.30",
+    "pydeck>=0.8",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+# Spatial libraries — only needed for future raster/vector work, not v0.
+# These require GDAL system libraries; install only if you hit a feature that needs them.
+geo = ["geopandas>=0.14", "shapely>=2.0", "pyproj>=3.6"]
+dev = ["pytest>=7.4", "ruff>=0.1", "ipykernel"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

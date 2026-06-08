@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trace.example.org/schemas/site.schema.json",
+  "title": "Site",
+  "description": "A geographic location at which the TRACE pipeline is evaluated. The atomic input to the Atlas.",
+  "type": "object",
+  "required": ["id", "name", "jurisdiction", "geometry"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier, kebab-case."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name."
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["california", "portugal"],
+      "description": "Primary regulatory regime governing this site. Drives rule corpus selection."
+    },
+    "subjurisdiction": {
+      "type": "string",
+      "description": "County / município. Optional, for finer-grained rules."
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180}
+      },
+      "description": "WGS84 centroid of the parcel."
+    },
+    "context": {
+      "type": "object",
+      "description": "Optional context attributes not derivable from external layers.",
+      "properties": {
+        "elevation_m": {"type": "number"},
+        "slope_deg": {"type": "number", "minimum": 0, "maximum": 90},
+        "utilization": {
+          "type": "string",
+          "enum": ["residential", "commercial", "industrial", "civic"]
+        },
+        "occupants": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

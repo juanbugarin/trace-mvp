@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trace.example.org/schemas/requirement_profile.schema.json",
+  "title": "RequirementProfile",
+  "description": "The output of evaluating the Requirements Matrix at a site. The set of properties an acceptable construction system must satisfy. This is what gets serialized into Pset_RegionalRequirements on the IFC reference module.",
+  "type": "object",
+  "required": ["site_id", "generated_at", "fired_rules", "requirements"],
+  "properties": {
+    "site_id": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "fired_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "trigger_evidence"],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "trigger_evidence": {"type": "string"}
+        }
+      },
+      "description": "Audit trail: which rules fired and why."
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["property", "constraint", "source_rules"],
+        "properties": {
+          "property": {"type": "string"},
+          "bsdd_ref": {"type": "string", "format": "uri"},
+          "constraint": {"type": "string"},
+          "source_rules": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Rule IDs that contributed this requirement."
+          }
+        }
+      }
+    }
+  }
+}
